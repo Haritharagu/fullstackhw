@@ -48,11 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     onKeyDown(e) {
       if (e.key === 'ArrowDown') { this.target += 100; }
-      if (e.key === 'ArrowUp')   { this.target -= 100; }
-      if (e.key === 'PageDown')  { this.target += window.innerHeight * 0.8; }
-      if (e.key === 'PageUp')    { this.target -= window.innerHeight * 0.8; }
-      if (e.key === 'Home')      { this.target = 0; }
-      if (e.key === 'End')       { this.target = document.body.scrollHeight - window.innerHeight; }
+      if (e.key === 'ArrowUp') { this.target -= 100; }
+      if (e.key === 'PageDown') { this.target += window.innerHeight * 0.8; }
+      if (e.key === 'PageUp') { this.target -= window.innerHeight * 0.8; }
+      if (e.key === 'Home') { this.target = 0; }
+      if (e.key === 'End') { this.target = document.body.scrollHeight - window.innerHeight; }
       this.target = Math.max(0, Math.min(this.target, document.body.scrollHeight - window.innerHeight));
       if (!this.isRunning) this.start();
     }
@@ -89,67 +89,73 @@ document.addEventListener('DOMContentLoaded', () => {
   // ═══════════════════════════════════════════
 
   // Initial entrance
-  const heroTl = gsap.timeline({ delay: 0.3 });
+  const heroTl = gsap.timeline({ delay: 0.5 });
+
+  // Luxury revealed text (Split text effect without plugin)
+  const heroHeadline = document.querySelector('#hero-headline');
+  const heroText = heroHeadline.innerHTML;
+  heroHeadline.innerHTML = heroText.split('<br>').map(part => {
+    return `<span>${part.split('').map(char => `<span class="char">${char === ' ' ? '&nbsp;' : char}</span>`).join('')}</span>`;
+  }).join('<br>');
 
   heroTl
-    .to('#hero-headline', {
+    .to('.char', {
       opacity: 1,
       y: 0,
-      duration: 1.4,
-      ease: 'power3.out'
+      duration: 1.2,
+      stagger: 0.02,
+      ease: 'expo.out'
     })
     .to('#hero-subtitle', {
       opacity: 0.8,
       y: 0,
       duration: 1.2,
       ease: 'power3.out'
-    }, '-=0.8')
+    }, '-=1.4')
     .to('.hero__scroll-indicator', {
       opacity: 0.6,
-      duration: 1,
+      duration: 1.2,
       ease: 'power2.out'
-    }, '-=0.5');
+    }, '-=1.0');
 
   // Hero parallax zoom on scroll
   gsap.to('#hero-image', {
-    scale: 1.15,
+    scale: 1.2,
     ease: 'none',
     scrollTrigger: {
       trigger: '#hero',
       start: 'top top',
       end: 'bottom top',
-      scrub: 1.5,
-    }
-  });
-
-  // Hero content fade out on scroll
-  gsap.to('.hero__content', {
-    opacity: 0,
-    y: -100,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '#hero',
-      start: '30% top',
-      end: '80% top',
       scrub: 1,
     }
   });
 
-  // Hero scroll indicator fade
-  gsap.to('.hero__scroll-indicator', {
-    opacity: 0,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '#hero',
-      start: '10% top',
-      end: '30% top',
-      scrub: 1,
-    }
+  // ═══════════════════════════════════════════
+  // 2. IMAGE REVEALS (Clip path)
+  // ═══════════════════════════════════════════
+
+  const images = document.querySelectorAll('img:not(#hero-image)');
+
+  images.forEach(img => {
+    gsap.set(img, { clipPath: 'inset(100% 0 0 0)' });
+
+    ScrollTrigger.create({
+      trigger: img,
+      start: 'top 85%',
+      onEnter: () => {
+        gsap.to(img, {
+          clipPath: 'inset(0% 0 0 0)',
+          duration: 1.8,
+          ease: 'expo.inOut',
+          delay: 0.2
+        });
+      }
+    });
   });
 
 
   // ═══════════════════════════════════════════
-  // 2. REVEAL ANIMATIONS (Text fade-in)
+  // 3. REVEAL ANIMATIONS (Text fade-in)
   // ═══════════════════════════════════════════
 
   const revealElements = document.querySelectorAll('.reveal-text:not(#hero-headline):not(#hero-subtitle)');
@@ -157,15 +163,13 @@ document.addEventListener('DOMContentLoaded', () => {
   revealElements.forEach((el, i) => {
     ScrollTrigger.create({
       trigger: el,
-      start: 'top 88%',
-      end: 'top 60%',
+      start: 'top 92%',
       onEnter: () => {
         gsap.to(el, {
           opacity: 1,
           y: 0,
-          duration: 1.2,
-          delay: 0.05,
-          ease: 'power3.out',
+          duration: 1.5,
+          ease: 'power4.out',
         });
       },
       once: true,

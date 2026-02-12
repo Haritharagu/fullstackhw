@@ -5,9 +5,11 @@
 
 /* ─── CUSTOM PROPERTIES ─── */
 :root {
-  --black: #000000;
+  --black: #111110;
   --white: #ffffff;
-  --off-white: #f5f5f5;
+  --bg-silk: #f8f7f4;
+  --bg-stone: #dcd7cc;
+  --text-charcoal: #1a1a1a;
   --gray-100: #e8e8e8;
   --gray-200: #d0d0d0;
   --gray-400: #999999;
@@ -17,9 +19,10 @@
 
   --font-primary: 'Outfit', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-secondary: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: 'Playfair Display', serif;
 
-  --fs-hero: clamp(3rem, 8vw, 9rem);
-  --fs-section-title: clamp(2.5rem, 6vw, 7rem);
+  --fs-hero: clamp(3rem, 10vw, 11rem);
+  --fs-section-title: clamp(2.5rem, 7vw, 8rem);
   --fs-body: clamp(0.875rem, 1vw, 1rem);
   --fs-small: clamp(0.7rem, 0.85vw, 0.85rem);
   --fs-marquee: clamp(3rem, 8vw, 10rem);
@@ -49,7 +52,8 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: auto; /* We handle smooth scroll in JS */
+  scroll-behavior: auto;
+  /* We handle smooth scroll in JS */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -57,8 +61,8 @@ html {
 body {
   font-family: var(--font-secondary);
   font-weight: 300;
-  color: var(--black);
-  background: var(--white);
+  color: var(--text-charcoal);
+  background: var(--bg-silk);
   overflow-x: hidden;
   line-height: 1.6;
   letter-spacing: 0.01em;
@@ -96,14 +100,16 @@ button {
 /* ─── REVEAL ANIMATIONS ─── */
 .reveal-text {
   opacity: 0;
-  transform: translateY(60px);
+  transform: translateY(30px);
   transition: opacity var(--duration-slow) var(--ease-out-expo),
-              transform var(--duration-slow) var(--ease-out-expo);
+    transform var(--duration-slow) var(--ease-out-expo);
 }
 
-.reveal-text.revealed {
-  opacity: 1;
-  transform: translateY(0);
+.char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  will-change: transform, opacity;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -155,8 +161,13 @@ button {
 }
 
 @media (max-width: 768px) {
-  .nav__links { display: none; }
-  .nav__menu { display: flex; }
+  .nav__links {
+    display: none;
+  }
+
+  .nav__menu {
+    display: flex;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -192,13 +203,11 @@ button {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.15) 0%,
-    rgba(0, 0, 0, 0.05) 40%,
-    rgba(0, 0, 0, 0.3) 70%,
-    rgba(0, 0, 0, 0.7) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.05) 40%,
+      rgba(0, 0, 0, 0.3) 70%,
+      rgba(0, 0, 0, 0.7) 100%);
 }
 
 .hero__content {
@@ -213,10 +222,16 @@ button {
   font-family: var(--font-primary);
   font-size: var(--fs-hero);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   margin-bottom: var(--spacing-md);
+  overflow: hidden;
+}
+
+.hero__headline span {
+  display: block;
+  overflow: hidden;
 }
 
 .hero__subtitle {
@@ -231,7 +246,7 @@ button {
   border-bottom: 1px solid rgba(255, 255, 255, 0.4);
   padding-bottom: 2px;
   transition: border-color var(--duration-fast) var(--ease-luxury),
-              opacity var(--duration-fast) var(--ease-luxury);
+    opacity var(--duration-fast) var(--ease-luxury);
 }
 
 .hero__subtitle a:hover {
@@ -277,8 +292,13 @@ button {
 }
 
 @keyframes scrollLine {
-  0%   { top: -100%; }
-  100% { top: 100%; }
+  0% {
+    top: -100%;
+  }
+
+  100% {
+    top: 100%;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -297,7 +317,7 @@ button {
   left: 0;
   right: 0;
   height: 200px;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.03), transparent);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.03), transparent);
   pointer-events: none;
 }
 
@@ -321,12 +341,13 @@ button {
 }
 
 .contact__title {
-  font-family: var(--font-primary);
+  font-family: var(--font-serif);
+  font-style: italic;
   font-size: var(--fs-section-title);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: none;
   margin-bottom: var(--spacing-lg);
 }
 
@@ -383,10 +404,12 @@ button {
     grid-template-columns: 1fr;
     gap: var(--spacing-xl);
   }
+
   .contact__image-wrap {
     height: 70vh;
     min-height: 400px;
   }
+
   .contact__image {
     right: -4%;
     width: 108%;
@@ -397,22 +420,23 @@ button {
    4. FAQ SECTION
    ═══════════════════════════════════════════════════════ */
 .faq {
-  background: var(--off-white);
+  background: var(--bg-stone);
   padding: var(--spacing-2xl) var(--spacing-lg);
 }
 
 .faq__container {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
 .faq__title {
-  font-family: var(--font-primary);
+  font-family: var(--font-serif);
+  font-style: italic;
   font-size: var(--fs-section-title);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
   margin-bottom: var(--spacing-xl);
 }
 
@@ -458,7 +482,7 @@ button {
   max-height: 0;
   overflow: hidden;
   transition: max-height var(--duration-medium) var(--ease-out-expo),
-              padding var(--duration-medium) var(--ease-out-expo);
+    padding var(--duration-medium) var(--ease-out-expo);
 }
 
 .faq__item.active .faq__answer {
@@ -539,8 +563,13 @@ button {
 }
 
 @keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -625,6 +654,7 @@ button {
   .footer__grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .footer__bottom {
     flex-direction: column;
     gap: var(--spacing-sm);
@@ -645,6 +675,7 @@ button {
     --spacing-xl: 5rem;
     --spacing-2xl: 7rem;
   }
+
   .hero__headline {
     letter-spacing: -0.02em;
   }
