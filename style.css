@@ -302,6 +302,157 @@ button {
 }
 
 /* ═══════════════════════════════════════════════════════
+   2. STATEMENT SECTION
+   ═══════════════════════════════════════════════════════ */
+.statement {
+  background: var(--bg-silk);
+  padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+.statement__container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.statement__big-text {
+  font-family: var(--font-primary);
+  font-size: clamp(3.5rem, 12vw, 13rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-xl);
+  color: var(--black);
+}
+
+.statement__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  align-items: end;
+}
+
+.statement__meta {
+  font-family: var(--font-primary);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  margin-bottom: var(--spacing-md);
+  color: var(--gray-400);
+}
+
+.statement__description {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  max-width: 500px;
+  color: var(--text-charcoal);
+  font-weight: 300;
+}
+
+.statement__image-box {
+  height: 60vh;
+  overflow: hidden;
+}
+
+@media (max-width: 968px) {
+  .statement__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .statement__big-text {
+    font-size: 8vw;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   3. COLLECTION GRID
+   ═══════════════════════════════════════════════════════ */
+.collection {
+  background: var(--white);
+  padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+.collection__header {
+  max-width: 1400px;
+  margin: 0 auto var(--spacing-xl);
+}
+
+.collection__title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-section-title);
+  font-weight: 400;
+  margin-bottom: var(--spacing-sm);
+}
+
+.collection__desc {
+  font-size: var(--fs-body);
+  color: var(--gray-400);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.collection__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.collection__item {
+  position: relative;
+  height: 70vh;
+  overflow: hidden;
+}
+
+.collection__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-luxury);
+}
+
+.collection__item:hover img {
+  transform: scale(1.05);
+}
+
+.collection__item-info {
+  position: absolute;
+  bottom: var(--spacing-md);
+  left: var(--spacing-md);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 2;
+}
+
+.collection__item-info span:first-child {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  font-weight: 600;
+}
+
+.collection__item-info span:last-child {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 1024px) {
+  .collection__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .collection__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
    2. TRANSITION SPACER
    ═══════════════════════════════════════════════════════ */
 .transition-spacer {

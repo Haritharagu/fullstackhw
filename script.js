@@ -194,7 +194,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ═══════════════════════════════════════════
-  // 4. FAQ ACCORDION
+  // 4. COLLECTION PARALLAX & STAGGER
+  // ═══════════════════════════════════════════
+
+  const collectionItems = document.querySelectorAll('.collection__item');
+
+  collectionItems.forEach(item => {
+    const speed = item.getAttribute('data-speed') || 0;
+    const img = item.querySelector('img');
+
+    gsap.to(img, {
+      y: speed * 100,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: item,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+  });
+
+
+  // ═══════════════════════════════════════════
+  // 5. FAQ ACCORDION
   // ═══════════════════════════════════════════
 
   const faqItems = document.querySelectorAll('.faq__item');
